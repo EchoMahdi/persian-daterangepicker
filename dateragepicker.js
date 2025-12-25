@@ -1558,9 +1558,17 @@
 
         updateElement: function () {
             if (this.element.is('input') && this.autoUpdateInput) {
-                var newValue = this.startDate.format(this.locale.format);
-                if (!this.singleDatePicker) {
-                    newValue += this.locale.separator + this.endDate.format(this.locale.format);
+                var newValue;
+                if (this.persian.enable) {
+                    newValue = this.persianObject.englishToPersianDigits(this.startDate.format('jYYYY/jMM/jDD'));
+                    if (!this.singleDatePicker) {
+                        newValue += this.locale.separator + this.persianObject.englishToPersianDigits(this.endDate.format('jYYYY/jMM/jDD'));
+                    }
+                } else {
+                    newValue = this.startDate.format(this.locale.format);
+                    if (!this.singleDatePicker) {
+                        newValue += this.locale.separator + this.endDate.format(this.locale.format);
+                    }
                 }
                 if (newValue !== this.element.val()) {
                     this.element.val(newValue).trigger('change');
